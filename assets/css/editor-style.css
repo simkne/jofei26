@@ -1,0 +1,30 @@
+/*
+ * Link styles
+ * https://github.com/WordPress/gutenberg/issues/42319
+ */
+a {
+	text-decoration-thickness: 1px !important;
+	text-underline-offset: .1em;
+}
+
+@import url("components/gallery-artwork.css");
+@import url("components/gallery-carousel.css");
+@import url("components/content-slider.css");
+/*
+ * Sidebar hide on mobile (also defined in navigation.css).
+ * Duplicated here so the editor iframe picks it up even if
+ * the @import above fails to resolve.
+ */
+.jofei-section-sidebar-column,
+.jofei-work-sidebar-column {
+	display: none !important;
+}
+
+@media (min-width: 1024px) {
+	.jofei-section-sidebar-column,
+	.jofei-work-sidebar-column {
+		display: block !important;
+	}
+}
+
+@import url("components/navigation.css");

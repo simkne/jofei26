@@ -1,0 +1,139 @@
+/**
+ * Artwork gallery (core/gallery block style: artwork-masonry)
+ *
+ * Core Gallery does not ship masonry layout CSS. This uses CSS columns so images
+ * keep natural aspect ratios and flow in a masonry-like grid on frontend and editor.
+ */
+
+.wp-block-gallery.is-style-artwork-masonry.has-nested-images {
+	--jofei-gallery-gap: var(--wp--style--unstable-gallery-gap,
+			var(--wp--preset--spacing--40, 1.5rem));
+	box-sizing: border-box;
+	column-count: 1;
+	column-gap: var(--jofei-gallery-gap);
+	display: block;
+	margin: 0;
+	max-width: 100%;
+	overflow-x: clip;
+	padding: 0;
+}
+
+.wp-block-gallery.is-style-artwork-masonry.has-nested-images.columns-1 {
+	column-count: 1;
+}
+
+/* Custom Lightbox Zoom Cursors */
+.wp-lightbox-container img {
+	cursor: url('../../images/icons/zoom-in-3.svg') 15 15, zoom-in;
+}
+
+.wp-lightbox-overlay img,
+.wp-lightbox-overlay {
+	cursor: url('../../images/icons/zoom-out-3.svg') 15 15, zoom-out;
+}
+
+.wp-lightbox-container button:focus {
+	opacity: 0;
+}
+
+.wp-lightbox-container img:hover+button {
+	background-image: url('../../images/icons/zoom-in-2.svg') !important;
+	background-size: 20px 20px !important;
+	background-repeat: no-repeat !important;
+	background-position: center !important;
+	opacity: 1;
+}
+
+.wp-lightbox-container img:hover+button svg {
+	opacity: 0;
+}
+
+
+.wp-lightbox-overlay .wp-lightbox-close-button {
+	background-image: url('../../images/icons/close.svg') !important;
+	background-size: 32px 32px !important;
+	background-repeat: no-repeat !important;
+	background-position: center !important;
+}
+
+.wp-lightbox-overlay .wp-lightbox-close-button svg {
+	opacity: 0;
+}
+
+.wp-lightbox-overlay:hover .wp-lightbox-close-button:hover {
+	cursor: url('../../images/icons/close.svg') 32 32, default;
+	background-size: 0px 0px !important;
+}
+
+.wp-lightbox-overlay .wp-lightbox-navigation-button-prev {
+	background-image: url('../../images/icons/arrow-back.svg') !important;
+	background-size: 32px 40px !important;
+	background-repeat: no-repeat !important;
+	background-position: center !important;
+}
+
+.wp-lightbox-overlay .wp-lightbox-navigation-button-prev svg {
+	opacity: 0;
+}
+
+.wp-lightbox-overlay:hover .wp-lightbox-navigation-button-prev:hover {
+	cursor: url('../../images/icons/arrow-back.svg') 32 40, default;
+	background-size: 0px 0px !important;
+}
+
+.wp-lightbox-overlay .wp-lightbox-navigation-button-next {
+	background-image: url('../../images/icons/arrow-forward.svg') !important;
+	background-size: 32px 40px !important;
+	background-repeat: no-repeat !important;
+	background-position: center !important;
+}
+
+.wp-lightbox-overlay .wp-lightbox-navigation-button-next svg {
+	opacity: 0;
+}
+
+.wp-lightbox-overlay:hover .wp-lightbox-navigation-button-next:hover {
+	cursor: url('../../images/icons/arrow-forward.svg') 32 40, default;
+	background-size: 0px 0px !important;
+}
+
+
+@media (min-width: 480px) {
+
+	.wp-block-gallery.is-style-artwork-masonry.has-nested-images.columns-2,
+	.wp-block-gallery.is-style-artwork-masonry.has-nested-images.columns-default,
+	.wp-block-gallery.is-style-artwork-masonry.has-nested-images.columns-3,
+	.wp-block-gallery.is-style-artwork-masonry.has-nested-images.columns-4 {
+		column-count: 2;
+	}
+}
+
+@media (min-width: 782px) {
+	.wp-block-gallery.is-style-artwork-masonry.has-nested-images.columns-3 {
+		column-count: 3;
+	}
+
+	.wp-block-gallery.is-style-artwork-masonry.has-nested-images.columns-4 {
+		column-count: 4;
+	}
+}
+
+.wp-block-gallery.is-style-artwork-masonry.has-nested-images figure.wp-block-image:not(#individual-image) {
+	break-inside: avoid;
+	display: block;
+	margin: 0 0 var(--jofei-gallery-gap);
+	width: 100% !important;
+}
+
+.wp-block-gallery.is-style-artwork-masonry.has-nested-images figure.wp-block-image img {
+	display: block;
+	height: auto;
+	width: 100%;
+}
+
+/* Editor: core forces display:block on the figure; match column layout in the canvas. */
+.editor-styles-wrapper .wp-block-gallery.is-style-artwork-masonry.has-nested-images,
+.block-editor-block-list__layout .wp-block-gallery.is-style-artwork-masonry.has-nested-images {
+	column-gap: var(--jofei-gallery-gap);
+	display: block;
+}

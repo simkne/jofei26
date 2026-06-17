@@ -1,0 +1,28 @@
+<!-- wp:template-part {"slug":"header"} /-->
+
+<!-- wp:group {"tagName":"main","align":"wide","style":{"spacing":{"margin":{"top":"var:preset|spacing|60"},"padding":{"bottom":"var:preset|spacing|60"}}},"layout":{"type":"constrained"}} -->
+<main class="wp-block-group alignwide" style="margin-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)">
+
+	<!-- wp:columns {"align":"wide","style":{"spacing":{"blockGap":{"left":"var:preset|spacing|50"}}}} -->
+	<div class="wp-block-columns alignwide">
+
+		<!-- wp:column {"width":"22%","className":"jofei-section-sidebar-column"} -->
+		<div class="wp-block-column jofei-section-sidebar-column" style="flex-basis:22%">
+			<!-- wp:template-part {"slug":"subnav-work"} /-->
+		</div>
+		<!-- /wp:column -->
+
+		<!-- wp:column {"width":"78%","className":"jofei-work-content-column"} -->
+		<div class="wp-block-column jofei-work-content-column" style="flex-basis:78%">
+			<!-- wp:post-title {"level":1} /-->
+			<!-- wp:post-content {"layout":{"type":"constrained","justifyContent":"left"}} /-->
+		</div>
+		<!-- /wp:column -->
+
+	</div>
+	<!-- /wp:columns -->
+
+</main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer"} /-->
